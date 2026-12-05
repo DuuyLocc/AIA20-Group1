@@ -1,7 +1,5 @@
 # Đặc tả Kỹ thuật Nâng cấp Kiến trúc RAG & Pipeline Phân tích — ScanDocAgent (`cdck`)
 
-> **Trạng thái đối chiếu với runtime:** Đây là đặc tả mục tiêu, không phải mô tả đầy đủ hành vi đang chạy. Các mục “Cơ chế hiện tại & Hạn chế” bên dưới ghi nhận baseline trước đợt nâng cấp. Hiện đã có chunker dùng chung cho BM25/ChromaDB (mặc định 450 tokens, overlap 60 tokens, lặp header bảng), metadata filters, candidate pool Hybrid tối thiểu 15 và mở rộng liên kết Markdown một hop. Các phần còn thiếu hoặc chỉ triển khai một phần gồm parser heading `h4..h6`/code-block-aware chunking/chat-speaker chunking, đồ thị đa hop và trích xuất inline path/anchor/code, embedding namespace + batching, RRF theo `chunk_id`, reranker, context budgeter và evaluation harness. Chi tiết runtime và thao tác vận hành xem [kiến trúc thực tế](./system_architecture_and_runtime.md) và [runbook](./environment_and_deployment_runbook.md).
-
 Tài liệu đặc tả các nâng cấp kỹ thuật cốt lõi cho pipeline xử lý tài liệu, lập chỉ mục vector, liên kết đồ thị liên tài liệu, truy xuất lai (Hybrid Retrieval), kiểm soát ngân sách ngữ cảnh và đánh giá tự động trong `agent-document/src/scandoc_agent/`.
 
 ```mermaid
